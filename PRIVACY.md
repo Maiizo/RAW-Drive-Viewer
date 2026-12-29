@@ -2,7 +2,7 @@
 
 **Last updated:** December 29, 2026  
 **Developer:** Eileen (`Maiizo`)  
-**Contact:** ecynthia01@student.ciputra.ac.id · https://github.com/Maiizo/raw-heic-viewer-google-drive/issues
+**Contact:** ecynthia01@student.ciputra.ac.id · https://github.com/Maiizo/RAW-Drive-Viewer/issues
 
 ## Summary
 
@@ -42,4 +42,4 @@ If future updates change how data is handled, this policy will be updated with a
 
 ## Contact
 
-For privacy questions or support, email **ecynthia01@student.ciputra.ac.id** or open an issue at https://github.com/Maiizo/raw-heic-viewer-google-drive/issues.
+For privacy questions or support, email **ecynthia01@student.ciputra.ac.id** or open an issue at https://github.com/Maiizo/RAW-Drive-Viewer/issues.
