@@ -1,0 +1,14 @@
+# Release builds & local store asset working files
+dist/
+store-assets/
+
+# Internal planning & handoff notes (kept local)
+docs/competitor-review-research.md
+docs/edge-submission-kit.md
+docs/opus-handoff-prompt.md
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.log
+node_modules/

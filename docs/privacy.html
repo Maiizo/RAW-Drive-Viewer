@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — RAW &amp; HEIC Viewer for Google Drive</title>
+  <style>
+    :root { color-scheme: light dark; --bg: #fafafa; --card: #fff; --text: #161618; --muted: #5f6368; --border: rgba(0,0,0,.1); --accent: #c07a43; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #141519; --card: #1c1d23; --text: #ededef; --muted: #9a9ca6; --border: rgba(255,255,255,.1); --accent: #cc8c58; }
+    }
+    body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    main { max-width: 760px; margin: 48px auto; padding: 0 20px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; }
+    h1 { margin-top: 0; font-size: 1.65rem; }
+    h2 { margin-top: 24px; font-size: 1.1rem; }
+    p, li { color: var(--muted); }
+    strong, code { color: var(--text); }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .meta { font-size: 0.9rem; margin-bottom: 18px; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="card">
+      <h1>Privacy Policy</h1>
+      <p class="meta"><strong>RAW &amp; HEIC Viewer for Google Drive</strong> · Last updated December 29, 2026 · Developer: Eileen</p>
+
+      <h2>1. Local-Only Processing</h2>
+      <p>RAW &amp; HEIC Viewer for Google Drive operates entirely inside your browser. It does <strong>not</strong> collect, store remotely, transmit, sell, or share your photos, filenames, EXIF/GPS metadata, Google account details, or browsing activity with the developer or any third party.</p>
+
+      <h2>2. Data Accessed Locally</h2>
+      <ul>
+        <li><strong>Google Drive photo files:</strong> When you browse Google Drive or open a supported RAW/HEIC image, the extension fetches byte ranges (or file bytes for HEIC) directly from Google Drive domains (<code>drive.google.com</code>, <code>drive.usercontent.google.com</code>, <code>*.googleusercontent.com</code>) using your existing signed-in Google session. Parsing, color management, EXIF extraction, histogram rendering, and HEIC decoding occur strictly in local memory.</li>
+        <li><strong>Local preferences &amp; thumbnail cache:</strong> UI settings (inline thumbnails toggle, RAW-only navigation toggle, filmstrip state) and diagnostic counters are saved in browser local storage (<code>chrome.storage.local</code> / <code>localStorage</code>). Downscaled thumbnails are cached locally in <code>IndexedDB</code> (<code>rawViewerDriveThumbCache</code>) so folders load quickly on revisit.</li>
+      </ul>
+
+      <h2>3. No External Servers, Analytics, or Remote Code</h2>
+      <p>The extension contains zero analytics, zero telemetry, zero ads, and zero remotely hosted code. All logic—including the bundled <code>libheif-js@1.23.7</code> HEIC decoder—is packaged locally inside the extension.</p>
+
+      <h2>4. Your Controls &amp; Deletion</h2>
+      <p>You can delete all cached thumbnails and diagnostic logs at any time by opening the extension toolbar popup and clicking <strong>Clear cache</strong>. You can pause inline thumbnails using the popup switch or uninstall the extension to remove its local storage.</p>
+
+      <h2>5. Contact</h2>
+      <p>Questions or privacy inquiries: <a href="mailto:ecynthia01@student.ciputra.ac.id">ecynthia01@student.ciputra.ac.id</a> or <a href="https://github.com/Maiizo/raw-heic-viewer-google-drive/issues">GitHub Issues</a>.</p>
+      <p><a href="index.html">&larr; Back to extension overview</a></p>
+    </div>
+  </main>
+</body>
+</html>

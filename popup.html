@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>RAW &amp; HEIC Viewer</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="popup">
+    <label class="toggle-row" for="thumbs-toggle">
+      <span class="toggle-copy">
+        <span class="toggle-label">Inline thumbnails</span>
+        <span class="toggle-sub">Grid &amp; List views</span>
+      </span>
+      <span class="switch">
+        <input id="thumbs-toggle" type="checkbox" checked>
+        <span class="slider"></span>
+      </span>
+    </label>
+
+    <div class="divider"></div>
+
+    <section class="meta-list" aria-label="Status">
+      <div class="meta-row">
+        <span class="meta-key">Cache</span>
+        <span id="cache-stats-val" class="meta-val mono">—</span>
+      </div>
+      <div class="meta-row">
+        <span class="meta-key">Drive</span>
+        <span class="meta-status">
+          <span id="status-dot" class="dot" aria-hidden="true"></span>
+          <span id="diag-status-val" class="meta-val">Idle</span>
+        </span>
+      </div>
+      <div id="last-error-box" class="last-error" hidden></div>
+    </section>
+
+    <div class="divider"></div>
+
+    <div id="perm-banner" class="perm-banner" hidden>
+      <p class="perm-text">Google Drive site access is needed to load RAW &amp; HEIC previews locally.</p>
+      <button id="grant-perm-btn" type="button" class="btn btn--primary">Grant Drive access</button>
+    </div>
+
+    <div class="actions">
+      <button id="clear-cache-btn" type="button" class="btn">Clear cache</button>
+      <button id="copy-debug-btn" type="button" class="btn btn--ghost">Copy log</button>
+    </div>
+
+    <footer class="foot">
+      <span id="status-msg" class="foot-msg" role="status" aria-live="polite"></span>
+      <span id="version-badge" class="version mono">v1.0.0</span>
+    </footer>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

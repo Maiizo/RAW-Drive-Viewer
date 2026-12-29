@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RAW &amp; HEIC Viewer for Google Drive</title>
+  <style>
+    :root { color-scheme: light dark; --bg: #fafafa; --card: #fff; --text: #161618; --muted: #5f6368; --border: rgba(0,0,0,.1); --accent: #c07a43; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #141519; --card: #1c1d23; --text: #ededef; --muted: #9a9ca6; --border: rgba(255,255,255,.1); --accent: #cc8c58; }
+    }
+    body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    main { max-width: 760px; margin: 48px auto; padding: 0 20px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; }
+    h1 { margin-top: 0; font-size: 1.8rem; letter-spacing: -0.02em; }
+    h2 { margin-top: 28px; font-size: 1.15rem; }
+    p, li { color: var(--muted); }
+    strong { color: var(--text); }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .links { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 20px; }
+    footer { margin-top: 28px; font-size: 0.85rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="card">
+      <h1>RAW &amp; HEIC Viewer for Google Drive</h1>
+      <p>Preview camera RAW (<strong>CR3, CR2, NEF, ARW, RAF, ORF, RW2, DNG, PEF, SRW</strong>) and Apple <strong>HEIC/HEIF/HIF</strong> photos directly inside Google Drive—100% locally in your browser, with zero OAuth and no external servers.</p>
+      <h2>Highlights</h2>
+      <ul>
+        <li>Fast inline Grid &amp; List thumbnails using HTTP Range probes (~128 KB) and local IndexedDB caching.</li>
+        <li>Full lightbox with zoom, pan, 90° rotation, collapsible filmstrip, and seamless Google Drive viewer handoff.</li>
+        <li>Built-in EXIF metadata drawer (camera, lens, ISO, aperture, shutter, GPS) and live RGB histogram.</li>
+        <li>One-click local JPG export (with rotation applied) and original file download.</li>
+      </ul>
+      <div class="links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="https://github.com/Maiizo/raw-heic-viewer-google-drive">Source on GitHub</a>
+        <a href="https://github.com/Maiizo/raw-heic-viewer-google-drive/issues">Support &amp; Bug Reports</a>
+      </div>
+      <footer>
+        Developed by Eileen. Google Drive™ is a trademark of Google LLC; this extension is independently developed and not affiliated with or endorsed by Google LLC.
+      </footer>
+    </div>
+  </main>
+</body>
+</html>

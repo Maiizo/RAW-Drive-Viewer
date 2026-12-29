@@ -1,0 +1,634 @@
+/* Floating corner bar (matches darkroom utility aesthetic) */
+#raw-drive-controls {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 2147483646;
+  display: none;
+  align-items: center;
+  gap: 6px;
+  font-family: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.raw-drive-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 11px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  color: #ededef;
+  background-color: #141416;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 5px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  white-space: nowrap;
+  transition: background-color 0.1s ease, border-color 0.1s ease;
+}
+
+.raw-drive-ctrl-btn:hover {
+  background-color: #1f2024;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.raw-drive-ctrl-btn--muted {
+  color: #8a8b91;
+}
+
+.raw-drive-mono {
+  font-family: ui-monospace, "Cascadia Mono", SFMono-Regular, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Lightbox modal */
+#raw-drive-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background-color: rgba(8, 8, 10, 0.88);
+  font-family: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  box-sizing: border-box;
+}
+
+.raw-drive-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 95vw;
+  height: 93vh;
+  max-width: 1680px;
+  background-color: #141416;
+  color: #ededef;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 7px;
+  overflow: hidden;
+  box-shadow: 0 20px 56px rgba(0, 0, 0, 0.6);
+  box-sizing: border-box;
+}
+
+.raw-drive-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 8px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+}
+
+.raw-drive-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1 1 160px;
+}
+
+.raw-drive-title {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: #ededef;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.raw-drive-counter {
+  font-family: ui-monospace, "Cascadia Mono", SFMono-Regular, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 11.5px;
+  color: #8a8b91;
+  white-space: nowrap;
+}
+
+.raw-drive-upgrading {
+  padding: 1px 6px;
+  font-size: 11px;
+  color: #b4b5bc;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.raw-drive-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.raw-drive-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+  padding: 0 9px;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #d4d5da;
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.1s ease, color 0.1s ease, border-color 0.1s ease;
+}
+
+.raw-drive-btn:hover:not(:disabled) {
+  color: #ededef;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.raw-drive-btn:active:not(:disabled) {
+  transform: translateY(0.5px);
+}
+
+.raw-drive-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.raw-drive-btn--active {
+  background-color: #ededef;
+  color: #141416;
+  border-color: #ededef;
+}
+
+.raw-drive-btn--active:hover:not(:disabled) {
+  background-color: #ffffff;
+  color: #141416;
+  border-color: #ffffff;
+}
+
+.raw-drive-sep {
+  width: 1px;
+  height: 14px;
+  background-color: rgba(255, 255, 255, 0.1);
+  margin: 0 3px;
+}
+
+/* Main content area (viewport + optional Info side drawer) */
+.raw-drive-main {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Viewport & Zoom/Pan */
+.raw-drive-body {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: #0a0a0c;
+  user-select: none;
+}
+
+/* Details / Metadata Side Panel */
+.raw-drive-info-drawer {
+  width: 280px;
+  flex-shrink: 0;
+  display: none;
+  flex-direction: column;
+  background-color: #141416;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  overflow-y: auto;
+  padding: 13px 14px;
+  gap: 13px;
+  box-sizing: border-box;
+}
+
+.raw-drive-info-drawer--open {
+  display: flex;
+}
+
+.raw-drive-info-section {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding-bottom: 11px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.raw-drive-info-section:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.raw-drive-info-heading {
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #8a8b91;
+}
+
+.raw-drive-info-row {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.raw-drive-info-label {
+  font-size: 11px;
+  color: #6f7077;
+}
+
+.raw-drive-info-value {
+  font-size: 12px;
+  color: #e4e5ea;
+  word-break: break-word;
+  line-height: 1.35;
+}
+
+.raw-drive-body--zoomed {
+  display: block;
+  overflow: auto;
+  cursor: grab;
+}
+
+.raw-drive-body--dragging {
+  cursor: grabbing;
+}
+
+.raw-drive-media-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  max-width: 100%;
+  max-height: 100%;
+  flex-shrink: 0;
+}
+
+.raw-drive-media-stage--zoomed {
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0 auto;
+}
+
+.raw-drive-media {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  flex-shrink: 0;
+  object-fit: contain;
+  cursor: zoom-in;
+  image-orientation: from-image;
+}
+
+.raw-drive-media--zoomed {
+  max-width: none;
+  max-height: none;
+  cursor: inherit;
+}
+
+.raw-drive-nav-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  width: 34px;
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: #ededef;
+  background-color: rgba(20, 20, 22, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.1s ease, border-color 0.1s ease;
+}
+
+.raw-drive-nav-arrow:hover {
+  background-color: rgba(34, 34, 38, 0.94);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.raw-drive-nav-arrow--prev {
+  left: 14px;
+}
+
+.raw-drive-nav-arrow--next {
+  right: 14px;
+}
+
+.raw-drive-status-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 20px;
+  max-width: 540px;
+  text-align: center;
+}
+
+.raw-drive-status-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Histogram inside Info Drawer */
+.raw-drive-histogram-box {
+  width: 100%;
+  background-color: #0a0a0c;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  padding: 4px;
+  box-sizing: border-box;
+}
+
+.raw-drive-histogram-canvas {
+  display: block;
+  width: 100%;
+  height: 88px;
+}
+
+.raw-drive-histogram-stats {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: ui-monospace, "Cascadia Mono", SFMono-Regular, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 10.5px;
+  color: #8a8b91;
+  min-height: 14px;
+}
+
+.raw-drive-hist-warn {
+  color: #f59e0b;
+  font-weight: 500;
+}
+
+/* Filmstrip Jump Bar */
+.raw-drive-filmstrip {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  height: 64px;
+  padding: 6px 12px;
+  background-color: #101012;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  overflow-x: auto;
+  overflow-y: hidden;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
+
+.raw-drive-filmstrip--open {
+  display: flex;
+}
+
+.raw-drive-filmstrip-item {
+  position: relative;
+  width: 64px;
+  height: 50px;
+  padding: 0;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #1c1c20;
+  border: 1.5px solid transparent;
+  border-radius: 4px;
+  overflow: hidden;
+  cursor: pointer;
+  opacity: 0.68;
+  transition: opacity 0.12s ease, border-color 0.12s ease;
+}
+
+.raw-drive-filmstrip-item:hover {
+  opacity: 1;
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.raw-drive-filmstrip-item--active {
+  opacity: 1;
+  border-color: #ededef;
+}
+
+.raw-drive-filmstrip-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-orientation: from-image;
+}
+
+.raw-drive-filmstrip-placeholder {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: #8a8b91;
+}
+
+.raw-drive-filmstrip-idx {
+  position: absolute;
+  left: 3px;
+  bottom: 2px;
+  padding: 0 3px;
+  font-family: ui-monospace, "Cascadia Mono", SFMono-Regular, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 9px;
+  line-height: 13px;
+  color: #ededef;
+  background-color: rgba(10, 10, 12, 0.78);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.raw-drive-status {
+  font-size: 13px;
+  color: #8a8b91;
+  line-height: 1.5;
+}
+
+.raw-drive-error {
+  font-size: 13px;
+  color: #f87171;
+  text-align: left;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Footer & EXIF */
+.raw-drive-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  padding: 7px 12px;
+  font-size: 11.5px;
+  color: #8a8b91;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+  min-height: 20px;
+}
+
+.raw-drive-meta-left,
+.raw-drive-exif {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.raw-drive-tag {
+  padding: 1px 6px;
+  font-size: 11px;
+  color: #d4d5da;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+/* Responsive lightbox layout for narrow / half-screen Edge windows */
+@media (max-width: 1120px) {
+  .raw-drive-header {
+    flex-wrap: wrap;
+    padding: 7px 10px;
+  }
+
+  .raw-drive-actions {
+    flex-wrap: wrap;
+  }
+
+  .raw-drive-btn {
+    height: 25px;
+    padding: 0 7px;
+    font-size: 11px;
+  }
+
+  .raw-drive-sep {
+    margin: 0 1px;
+  }
+}
+
+@media (max-width: 760px) {
+  #raw-drive-modal {
+    padding: 8px;
+  }
+
+  .raw-drive-panel {
+    width: 98vw;
+    height: 96vh;
+  }
+
+  .raw-drive-info-drawer {
+    width: 240px;
+  }
+}
+
+/* Inline Grid Thumbnails (matches Drive's top-header / bottom-preview card layout) */
+.raw-drive-thumb-host {
+  position: relative !important;
+}
+
+.raw-drive-thumb-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: 8px;
+  background-color: #131314;
+}
+
+.raw-drive-thumb-layer--inset {
+  inset: 0 10px 10px 10px;
+}
+
+.raw-drive-thumb-layer--card-fallback {
+  inset: 44px 10px 10px 10px;
+}
+
+.raw-drive-thumb-layer--list {
+  inset: auto;
+  width: 26px;
+  height: 26px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background-color: #18181b;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.raw-drive-thumb-layer--list-centered {
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.raw-drive-grid-thumb {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-orientation: from-image;
+}
+
+.raw-drive-thumb-layer--list .raw-drive-grid-thumb {
+  object-fit: cover;
+}
+
+.raw-drive-thumb-badge {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  padding: 2px 5px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: #f4f4f5;
+  background-color: rgba(9, 9, 11, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 3px;
+}
+
+.raw-drive-thumb-layer--info {
+  background-color: transparent;
+}
+
+.raw-drive-thumb-badge--muted {
+  color: #a1a1aa;
+  background-color: rgba(24, 24, 27, 0.85);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+body.raw-drive-thumbs-off .raw-drive-thumb-layer {
+  display: none !important;
+}
