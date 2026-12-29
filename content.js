@@ -53,6 +53,14 @@
   let infoDrawerOpen = false;
   let filmstripOpen = loadFilmstripPref();
   let requestSeq = 0;
+  let activeModalReqId = null;
+
+  function abortModalRequest() {
+    if (!activeModalReqId) return;
+    const reqId = activeModalReqId;
+    activeModalReqId = null;
+    sendRuntimeMessage({ type: "ABORT_MEDIA", requestIds: [reqId] }).catch(() => {});
+  }
 
   // Thumbnail & navigation toggles (synced with toolbar popup via chrome.storage.local + localStorage fallback)
   let thumbsEnabled = loadThumbsPref();
@@ -1897,6 +1905,7 @@
 
   function closeModal({ keepDriveViewer = false } = {}) {
     requestSeq++;
+    abortModalRequest();
     const prevModal = modalState;
     if (prevModal) {
       if (prevModal.cleanupPan) prevModal.cleanupPan();
@@ -3372,6 +3381,7 @@
 
   async function loadModalTarget(target) {
     if (!modalState || !target) return;
+    abortModalRequest();
     const seq = ++requestSeq;
     const t0 = performance.now();
     modalState.target = target;
@@ -3421,13 +3431,17 @@
     } else {
       renderModalStatus("Loading preview from Google Drive...");
       try {
+        const quickReqId = `modal-quick-${seq}-${target.fileId}`;
+        activeModalReqId = quickReqId;
         const quickRes = await sendRuntimeMessage({
           type: "FETCH_MEDIA",
           fileId: target.fileId,
           authUser,
           resourceKey,
-          mode: "quick"
+          mode: "quick",
+          requestId: quickReqId
         });
+        if (activeModalReqId === quickReqId) activeModalReqId = null;
 
         if (seq !== requestSeq || !modalState) return;
 
@@ -3490,14 +3504,18 @@
     }
 
     try {
+      const fullReqId = `modal-full-${seq}-${target.fileId}`;
+      activeModalReqId = fullReqId;
       const fullRes = await sendRuntimeMessage({
         type: "FETCH_MEDIA",
         fileId: target.fileId,
         authUser,
         resourceKey,
         mode: "full",
-        hint
+        hint,
+        requestId: fullReqId
       });
+      if (activeModalReqId === fullReqId) activeModalReqId = null;
 
       if (seq !== requestSeq || !modalState) return;
 

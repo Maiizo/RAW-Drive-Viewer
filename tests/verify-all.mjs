@@ -708,6 +708,28 @@ await test("FETCH_MEDIA handles 206 CR3 quick probe, HDR PQ fast-fail, 403/404/4
     assert.equal(abortedSignal, true);
     assert.equal(res.aborted, true);
   }
+
+  // 9. fetchQuickOrThumb falls back from urls[0] to urls[1] on 503/network error
+  {
+    const seenUrls = [];
+    const { dispatchMessage } = createBackgroundHarness({
+      runtime: "chromium",
+      mockFetch: async (url) => {
+        seenUrls.push(url);
+        if (url.includes("drive.usercontent.google.com")) {
+          return makeMockResponse(new Uint8Array(0), { status: 503, headers: { "content-type": "text/plain" } });
+        }
+        return makeMockResponse(cr3, {
+          status: 206,
+          headers: { "content-type": "application/octet-stream", "content-range": `bytes 0-${cr3.length - 1}/42000000` },
+        });
+      },
+    });
+    const res = await dispatchMessage({ type: "FETCH_MEDIA", fileId: "fbk1234567890", mode: "thumb" });
+    assert.equal(res.ok, true);
+    assert.equal(seenUrls.length, 2);
+    assert(seenUrls[1].includes("drive.google.com/uc"));
+  }
 });
 
 // =========================================================================

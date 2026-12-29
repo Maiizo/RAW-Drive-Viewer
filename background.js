@@ -295,29 +295,49 @@ async function fetchQuickOrThumb(urls, mode, signal = null) {
       return null;
     };
 
-    let res;
-    try {
-      res = await streamFetch(urls[0], {
-        rangeHeader: `bytes=0-${limitBytes - 1}`,
-        maxBytes: limitBytes,
-        onProgress: checkStop,
-        signal
-      });
-    } catch (err) {
-      if (signal && signal.aborted) return { ok: false, aborted: true, error: "Aborted" };
-      res = { ok: false, error: err instanceof Error ? err.message : String(err) };
-    }
+    const rangeRejectStatuses = new Set([400, 405, 416, 501]);
+    const fatalStatuses = new Set([401, 403, 404, 429]);
+    let res = { ok: false, error: "Failed to probe file from Google Drive." };
 
-    if (res.aborted) return res;
-
-    if (!res.ok && res.status && res.status >= 400 && res.status < 500 && !res.error.includes("signed in")) {
+    for (let i = 0; i < urls.length; i++) {
       lastCheckedAt = 0;
-      res = await streamFetch(urls[0], {
-        rangeHeader: null,
-        maxBytes: limitBytes,
-        onProgress: checkStop,
-        signal
-      });
+      try {
+        res = await streamFetch(urls[i], {
+          rangeHeader: `bytes=0-${limitBytes - 1}`,
+          maxBytes: limitBytes,
+          onProgress: checkStop,
+          signal
+        });
+      } catch (err) {
+        if (signal && signal.aborted) return { ok: false, aborted: true, error: "Aborted" };
+        res = { ok: false, error: err instanceof Error ? err.message : String(err) };
+      }
+
+      if (res.ok || res.aborted) return res;
+
+      if (res.status && rangeRejectStatuses.has(res.status)) {
+        lastCheckedAt = 0;
+        try {
+          res = await streamFetch(urls[i], {
+            rangeHeader: null,
+            maxBytes: limitBytes,
+            onProgress: checkStop,
+            signal
+          });
+        } catch (err) {
+          if (signal && signal.aborted) return { ok: false, aborted: true, error: "Aborted" };
+          res = { ok: false, error: err instanceof Error ? err.message : String(err) };
+        }
+        if (res.ok || res.aborted) return res;
+      }
+
+      // Don't burn fallback URLs on clear auth/permission/not-found/rate-limit/virus-scan responses
+      if (
+        (res.status && fatalStatuses.has(res.status)) ||
+        (res.error && /(signed in|permission|virus-scan)/i.test(res.error))
+      ) {
+        return res;
+      }
     }
     return res;
   }
